@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
 const navLinks = [
   { to: '/', label: 'Home' },
@@ -12,6 +13,7 @@ const navLinks = [
 
 export default function Header() {
   const location = useLocation()
+  const { customer } = useAuth()
 
   return (
     <header className="bg-white border-b border-gray-100 sticky top-0 z-50">
@@ -50,9 +52,19 @@ export default function Header() {
             <Link to="/zip-check" className="text-sm text-gray-500 hover:text-gray-700 hidden sm:block">
               Check ZIP
             </Link>
-            <Link to="/pricing" className="btn-primary text-sm px-4 py-2">
-              Get Started
-            </Link>
+            {customer ? (
+              <Link to="/dashboard" className="flex items-center gap-2 bg-brand-50 text-brand-700 px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-brand-100 transition-colors">
+                <span className="w-5 h-5 bg-brand-500 text-white rounded-full flex items-center justify-center text-xs font-bold">
+                  {customer.name.charAt(0)}
+                </span>
+                <span className="hidden sm:inline">Dashboard</span>
+              </Link>
+            ) : (
+              <>
+                <Link to="/login" className="text-sm text-gray-600 hover:text-gray-900 font-medium">Sign In</Link>
+                <Link to="/signup" className="btn-primary text-sm px-4 py-2">Get Started</Link>
+              </>
+            )}
           </div>
         </div>
       </div>
