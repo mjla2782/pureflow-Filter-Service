@@ -8,6 +8,9 @@ import HowItWorks from './pages/HowItWorks'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import Agents from './pages/Agents'
+import Education from './pages/Education'
+import Reviews from './pages/Reviews'
+import ZipCheck from './pages/ZipCheck'
 
 export default function App() {
   return (
@@ -22,6 +25,9 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/agents" element={<Agents />} />
+          <Route path="/education" element={<Education />} />
+          <Route path="/reviews" element={<Reviews />} />
+          <Route path="/zip-check" element={<ZipCheck />} />
         </Routes>
       </main>
       <Footer />

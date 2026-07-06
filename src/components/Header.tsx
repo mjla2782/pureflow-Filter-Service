@@ -5,7 +5,8 @@ const navLinks = [
   { to: '/services', label: 'Services' },
   { to: '/pricing', label: 'Pricing' },
   { to: '/how-it-works', label: 'How It Works' },
-  { to: '/about', label: 'About' },
+  { to: '/education', label: 'Resources' },
+  { to: '/reviews', label: 'Reviews' },
   { to: '/agents', label: 'For Agents' },
 ]
 
@@ -45,9 +46,14 @@ export default function Header() {
             ))}
           </nav>
 
-          <Link to="/contact" className="btn-primary text-sm px-4 py-2">
-            Get Started
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link to="/zip-check" className="text-sm text-gray-500 hover:text-gray-700 hidden sm:block">
+              Check ZIP
+            </Link>
+            <Link to="/pricing" className="btn-primary text-sm px-4 py-2">
+              Get Started
+            </Link>
+          </div>
         </div>
       </div>
     </header>

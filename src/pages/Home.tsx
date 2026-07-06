@@ -12,8 +12,8 @@ export default function Home() {
               Licensed &amp; Insured &middot; 15+ Years Experience
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight leading-tight">
-              Never think about<br />
-              <span className="text-brand-600">HVAC filters</span> again.
+              Never remember to<br />
+              <span className="text-brand-600">change your filter</span> again.
             </h1>
             <p className="mt-6 text-lg md:text-xl text-gray-600 max-w-xl leading-relaxed">
               Subscription filter delivery with a <strong>pro inspection included</strong> every visit.
