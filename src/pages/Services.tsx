@@ -34,7 +34,7 @@ export default function Services() {
             <div className="bg-gray-50 rounded-2xl p-8 text-center">
               <span className="text-6xl">🔄</span>
               <h3 className="text-xl font-bold mt-4 mb-2">Filter Subscriptions</h3>
-              <p className="text-gray-600">Starting at just $29/mo</p>
+              <p className="text-gray-600">Starting at just $14.99/mo</p>
               <Link to="/pricing" className="btn-primary mt-4">View Pricing</Link>
             </div>
           </div>

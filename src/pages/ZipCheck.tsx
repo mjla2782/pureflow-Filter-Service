@@ -76,9 +76,9 @@ export default function ZipCheck() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="section-heading">Currently Serving</h2>
-          <p className="section-subheading">We're focused on the East Bay area and expanding fast.</p>
+          <p className="section-subheading">We're focused on Northwest Louisiana and expanding fast.</p>
           <div className="mt-8 grid md:grid-cols-3 gap-4 text-left max-w-2xl mx-auto">
-            {['Oakland', 'Berkeley', 'Alameda', 'San Leandro', 'Hayward', 'Fremont', 'Union City', 'Richmond', 'Albany', 'Emeryville', 'Piedmont', 'Castro Valley'].map((city) => (
+            {['Haughton', 'Bossier City', 'Shreveport (east)', 'Benton', 'Red Chute', 'Minden', 'Dixie Inn'].map((city) => (
               <div key={city} className="flex items-center gap-2 text-gray-700">
                 <svg className="w-4 h-4 text-brand-500 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" /></svg>
                 {city}

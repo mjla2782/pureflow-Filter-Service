@@ -1,37 +1,37 @@
 const reviews = [
   {
     name: 'Maria G.',
-    location: 'Oakland, CA',
+    location: 'Haughton, LA',
     rating: 5,
     text: 'I\'ve been using PureFlow for 6 months and I love it. The technician who comes is always professional and takes the time to check my system. Last month he caught a small issue with my drain line that could have been a major problem. So worth it.',
   },
   {
     name: 'David L.',
-    location: 'Berkeley, CA',
+    location: 'Bossier City, LA',
     rating: 5,
     text: 'Signed up after my realtor recommended them at closing. Best decision. I never think about filters anymore — they just show up, swap it out, and send me a report. My HVAC has never run better.',
   },
   {
     name: 'Sarah K.',
-    location: 'San Leandro, CA',
+    location: 'Shreveport, LA',
     rating: 5,
     text: 'We have three units in our home and PureFlow handles all of them. The multi-unit pricing is very reasonable. The inspection reports give us peace of mind that everything is running properly.',
   },
   {
     name: 'Tom R.',
-    location: 'Alameda, CA',
+    location: 'Benton, LA',
     rating: 4,
     text: 'Great service. The online portal makes it easy to reschedule if I need to. Only wish they had more availability for add-on repairs, but for the filter service itself, it\'s excellent.',
   },
   {
     name: 'Jennifer P.',
-    location: 'Hayward, CA',
+    location: 'Minden, LA',
     rating: 5,
     text: 'My allergies have improved dramatically since switching to the MERV 13 filters with PureFlow. The technician explained the difference between filter grades and helped me choose the right one. Highly recommend.',
   },
   {
     name: 'Mark W.',
-    location: 'Fremont, CA',
+    location: 'Red Chute, LA',
     rating: 5,
     text: 'As someone who travels frequently for work, PureFlow is a lifesaver. I never have to worry about forgetting to change my filter. The auto-schedule just works, and the inspection reports give me confidence my system is fine while I\'m away.',
   },
