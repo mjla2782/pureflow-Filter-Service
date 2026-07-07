@@ -1,20 +1,47 @@
 import { useAuth } from '../context/AuthContext'
 import DashboardLayout from './DashboardLayout'
 import { Link } from 'react-router-dom'
+import { useState } from 'react'
 
 export default function Dashboard() {
   const { customer } = useAuth()
+  const [billingLoading, setBillingLoading] = useState(false)
 
-  const tierLabel = { basic: 'Basic (MERV 8)', premium: 'Premium (MERV 11)', allergy: 'Allergy (MERV 13)' }
-  const scheduleLabel = { monthly: 'Monthly', quarterly: 'Quarterly', custom: 'Custom' }
+  const tierLabel: Record<string, string> = { basic: 'Basic (MERV 8)', premium: 'Premium (MERV 11)', allergy: 'Allergy (MERV 13)' }
+  const scheduleLabel: Record<string, string> = { monthly: 'Monthly', quarterly: 'Quarterly', custom: 'Custom' }
+
+  const handleManageBilling = async () => {
+    setBillingLoading(true)
+    try {
+      const token = localStorage.getItem('pureflow_token')
+      const res = await fetch('/api/stripe/customer-portal', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ customerId: customer?.id }),
+      })
+      const data = await res.json()
+      if (data.url) {
+        window.location.href = data.url
+      } else {
+        alert(data.error || 'No billing portal available. Subscribe first!')
+      }
+    } catch {
+      alert('Failed to open billing portal')
+    } finally {
+      setBillingLoading(false)
+    }
+  }
 
   return (
     <DashboardLayout>
       <div className="grid md:grid-cols-3 gap-6 mb-8">
         <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
           <div className="text-sm text-gray-500 font-medium">Filter Plan</div>
-          <div className="text-xl font-bold text-gray-900 mt-1">{tierLabel[customer?.filterTier as keyof typeof tierLabel] || 'Premium (MERV 11)'}</div>
-          <div className="text-sm text-gray-500 mt-1">{scheduleLabel[customer?.schedule as keyof typeof scheduleLabel] || 'Monthly'}</div>
+          <div className="text-xl font-bold text-gray-900 mt-1">{tierLabel[customer?.filterTier || ''] || 'Premium (MERV 11)'}</div>
+          <div className="text-sm text-gray-500 mt-1">{scheduleLabel[customer?.schedule || ''] || 'Monthly'}</div>
         </div>
         <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
           <div className="text-sm text-gray-500 font-medium">Filter Size</div>
@@ -51,10 +78,10 @@ export default function Dashboard() {
               <span className="text-xl">🎁</span>
               <div><div className="font-medium text-gray-900 text-sm">Refer a Friend</div><div className="text-xs text-gray-500">Both get a free filter</div></div>
             </Link>
-            <a href="https://buy.stripe.com/bJecN5dUM4Lp7MT2Ry7Vm05" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+            <button onClick={handleManageBilling} disabled={billingLoading} className="w-full flex items-center gap-3 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors text-left disabled:opacity-50">
               <span className="text-xl">💳</span>
-              <div><div className="font-medium text-gray-900 text-sm">Update Payment</div><div className="text-xs text-gray-500">Manage your subscription billing</div></div>
-            </a>
+              <div><div className="font-medium text-gray-900 text-sm">Manage Billing</div><div className="text-xs text-gray-500">{billingLoading ? 'Loading...' : 'Update payment method or view invoices'}</div></div>
+            </button>
           </div>
         </div>
       </div>

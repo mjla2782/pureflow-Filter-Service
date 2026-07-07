@@ -6,10 +6,14 @@ import { initDB } from './db.js'
 import authRoutes from './routes/auth.js'
 import accountRoutes from './routes/account.js'
 import zipRoutes from './routes/zip.js'
+import stripeRoutes from './routes/stripe.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const app = express()
 const PORT = process.env.PORT || 3000
+
+// Stripe webhook needs raw body — must come BEFORE express.json()
+app.use('/api/stripe/webhook', express.raw({ type: 'application/json' }))
 
 // Middleware
 app.use(cors())
@@ -22,6 +26,7 @@ initDB()
 app.use('/api/auth', authRoutes)
 app.use('/api/account', accountRoutes)
 app.use('/api/zip-check', zipRoutes)
+app.use('/api/stripe', stripeRoutes)
 
 // Health check
 app.get('/api/health', (req, res) => {

@@ -1,13 +1,21 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+
+const priceIds: Record<string, string> = {
+  basic: 'price_1TqNnzCinQw2xamG2jp8AqO5',
+  premium: 'price_1TqNnzCinQw2xamGMW3BCAj5',
+  allergy: 'price_1TqNo0CinQw2xamG0mfhC0Bw',
+}
 
 const tiers = [
   {
+    id: 'basic',
     name: 'Basic',
     filter: 'Standard (MERV 8)',
     price: '$14.99',
     period: '/mo',
     desc: 'Great for standard home systems. Catches dust, pollen, and common airborne particles.',
-    stripeUrl: 'https://buy.stripe.com/dRm7sL1805Pt2sz1Nu7Vm04',
     features: [
       'Standard MERV 8 filter delivered monthly',
       'Professional installation & old filter disposal',
@@ -18,6 +26,7 @@ const tiers = [
     popular: false,
   },
   {
+    id: 'premium',
     name: 'Premium',
     filter: 'Premium (MERV 11)',
     price: '$18.99',
@@ -35,6 +44,7 @@ const tiers = [
     popular: true,
   },
   {
+    id: 'allergy',
     name: 'Allergy',
     filter: 'Allergy (MERV 13)',
     price: '$22.99',
@@ -54,6 +64,47 @@ const tiers = [
 ]
 
 export default function Pricing() {
+  const [loading, setLoading] = useState<string | null>(null)
+  const { customer } = useAuth()
+  const navigate = useNavigate()
+
+  const handleSubscribe = async (tierId: string) => {
+    setLoading(tierId)
+
+    try {
+      if (!customer) {
+        // Not logged in — redirect to signup with the selected plan
+        navigate(`/signup?plan=${tierId}`)
+        return
+      }
+
+      const token = localStorage.getItem('pureflow_token')
+      const res = await fetch('/api/stripe/create-checkout-session', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          priceId: priceIds[tierId],
+          customerId: customer.id,
+          customerEmail: customer.email,
+        }),
+      })
+
+      const data = await res.json()
+      if (data.sessionUrl) {
+        window.location.href = data.sessionUrl
+      } else {
+        alert(data.error || 'Failed to start checkout')
+      }
+    } catch (err) {
+      alert('Something went wrong. Please try again.')
+    } finally {
+      setLoading(null)
+    }
+  }
+
   return (
     <>
       <section className="py-16 bg-gradient-to-br from-gray-50 to-brand-50">
@@ -97,18 +148,17 @@ export default function Pricing() {
                     </li>
                   ))}
                 </ul>
-                <a
-                  href={tier.stripeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`block text-center w-full py-3 rounded-lg font-semibold transition-colors ${
+                <button
+                  onClick={() => handleSubscribe(tier.id)}
+                  disabled={loading === tier.id}
+                  className={`block text-center w-full py-3 rounded-lg font-semibold transition-colors disabled:opacity-50 ${
                     tier.popular
                       ? 'bg-brand-500 text-white hover:bg-brand-600'
                       : 'bg-gray-800 text-white hover:bg-gray-900'
                   }`}
                 >
-                  Choose {tier.name}
-                </a>
+                  {loading === tier.id ? 'Processing...' : `Choose ${tier.name}`}
+                </button>
               </div>
             ))}
           </div>
