@@ -84,27 +84,18 @@ export function initDB() {
   const count = query('SELECT COUNT(*) as cnt FROM service_areas')
   if (count[0]?.cnt === 0) {
     const zips = [
-      ['94501', 'Alameda'], ['94502', 'Alameda'], ['94601', 'Oakland'],
-      ['94602', 'Oakland'], ['94607', 'Oakland'], ['94608', 'Oakland'],
-      ['94609', 'Oakland'], ['94610', 'Oakland'], ['94611', 'Oakland'],
-      ['94612', 'Oakland'], ['94618', 'Oakland'], ['94619', 'Oakland'],
-      ['94702', 'Berkeley'], ['94703', 'Berkeley'], ['94704', 'Berkeley'],
-      ['94705', 'Berkeley'], ['94706', 'Albany'], ['94707', 'Berkeley'],
-      ['94708', 'Berkeley'], ['94709', 'Berkeley'], ['94710', 'Berkeley'],
-      ['94801', 'Richmond'], ['94803', 'Richmond'], ['94804', 'Richmond'],
-      ['94805', 'Richmond'], ['94806', 'Richmond'],
-      ['94536', 'Fremont'], ['94538', 'Fremont'], ['94539', 'Fremont'],
-      ['94541', 'Hayward'], ['94542', 'Hayward'], ['94544', 'Hayward'],
-      ['94545', 'Hayward'], ['94546', 'Hayward'],
-      ['94552', 'Castro Valley'], ['94555', 'Fremont'],
-      ['94560', 'Newark'], ['94577', 'San Leandro'],
-      ['94578', 'San Leandro'], ['94579', 'San Leandro'],
-      ['94580', 'San Leandro'], ['94587', 'Union City'],
-      ['94588', 'Pleasanton'], ['94606', 'Oakland'], ['94621', 'Oakland'],
+      ['71037', 'Haughton'], ['71037', 'Red Chute'],
+      ['71006', 'Benton'],
+      ['71111', 'Bossier City'], ['71112', 'Bossier City'],
+      ['71105', 'Shreveport'], ['71106', 'Shreveport'],
+      ['71107', 'Shreveport'], ['71108', 'Shreveport'],
+      ['71109', 'Shreveport'], ['71115', 'Shreveport'],
+      ['71118', 'Shreveport'], ['71119', 'Shreveport'],
+      ['71055', 'Minden'], ['71055', 'Dixie Inn'],
     ]
     for (const [zip, city] of zips) {
-      const id = `sa_${zip}`
-      query(`INSERT INTO service_areas (id, zip, city, state) VALUES ('${id}', '${zip}', '${city}', 'CA')`)
+      const id = `sa_${zip}_${city.replace(/[^a-zA-Z]/g, '')}`
+      query(`INSERT INTO service_areas (id, zip, city, state) VALUES ('${id}', '${zip}', '${city}', 'LA')`)
     }
     console.log(`Seeded ${zips.length} service areas`)
   }

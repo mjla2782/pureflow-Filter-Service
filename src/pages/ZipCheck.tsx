@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
-const serviceZips = ['94501', '94502', '94601', '94602', '94607', '94608', '94609', '94610', '94611', '94612', '94618', '94619', '94702', '94703', '94704', '94705', '94706', '94707', '94708', '94709', '94710', '94801', '94803', '94804', '94805', '94806', '94536', '94538', '94539', '94541', '94542', '94544', '94545', '94546', '94552', '94555', '94560', '94577', '94578', '94579', '94580', '94587', '94588', '94606', '94621']
+const serviceZips = ['71037', '71006', '71111', '71112', '71105', '71106', '71107', '71108', '71109', '71115', '71118', '71119', '71055']
 
 export default function ZipCheck() {
   const [zip, setZip] = useState('')
@@ -33,7 +33,7 @@ export default function ZipCheck() {
                 id="zip"
                 value={zip}
                 onChange={(e) => setZip(e.target.value.replace(/\D/g, '').slice(0, 5))}
-                placeholder="e.g. 94501"
+                placeholder="e.g. 71037"
                 className="w-full px-4 py-4 text-center text-2xl rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition"
                 maxLength={5}
                 required
@@ -62,6 +62,7 @@ export default function ZipCheck() {
                   </div>
                   <h3 className="text-xl font-bold text-red-800">Not in our area yet</h3>
                   <p className="text-red-700 mt-2">We're expanding quickly! Leave your email and we'll notify you when we reach {zip}.</p>
+                  <p className="text-xs text-gray-500 mt-1">*Out-of-area customers outside our 20-mile zone may be charged a travel fee for service.</p>
                   <div className="mt-4 flex gap-2 max-w-sm mx-auto">
                     <input type="email" placeholder="your@email.com" className="flex-1 px-3 py-2 rounded-lg border border-gray-300 text-sm" />
                     <button className="bg-gray-800 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-900">Notify Me</button>
@@ -86,6 +87,7 @@ export default function ZipCheck() {
             ))}
           </div>
           <p className="mt-8 text-sm text-gray-500">Not in our area? <Link to="/contact" className="text-brand-600 hover:underline">Let us know</Link> where you are — we prioritize expansion based on demand.</p>
+          <p className="mt-2 text-sm text-gray-400 italic">*Out-of-area customers may be charged a travel fee for service outside our primary 20-mile zone.</p>
         </div>
       </section>
     </>
