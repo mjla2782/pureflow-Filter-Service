@@ -6,7 +6,7 @@ import { query } from '../db.js'
 import { authMiddleware } from '../auth.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-const STRIPE_KEY = readFileSync(resolve(__dirname, '..', '..', '..', 'shared', 'secrets', 'stripe_key.txt'), 'utf8').trim()
+const STRIPE_KEY = readFileSync(resolve(__dirname, '..', '..', '..', '..', 'shared', 'secrets', 'stripe_key.txt'), 'utf8').trim()
 
 const PRICE_MAP = {
   basic: 'price_1TqNnzCinQw2xamG2jp8AqO5',
