@@ -9,9 +9,21 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const STRIPE_KEY = readFileSync(resolve(__dirname, '..', '..', '..', '..', 'shared', 'secrets', 'stripe_key.txt'), 'utf8').trim()
 
 const PRICE_MAP = {
-  basic: 'price_1TqNnzCinQw2xamG2jp8AqO5',
-  premium: 'price_1TqNnzCinQw2xamGMW3BCAj5',
-  allergy: 'price_1TqNo0CinQw2xamG0mfhC0Bw',
+  basic: {
+    monthly: 'price_1TqNnzCinQw2xamG2jp8AqO5',
+    quarterly: 'price_1TqjaFCinQw2xamGC6PzCrMY',
+    annual: 'price_1TqjZFCinQw2xamGETowVISk',
+  },
+  premium: {
+    monthly: 'price_1TqNnzCinQw2xamGMW3BCAj5',
+    quarterly: 'price_1TqjaFCinQw2xamGl5QiFuks',
+    annual: 'price_1TqjZGCinQw2xamG6rv8c8FF',
+  },
+  allergy: {
+    monthly: 'price_1TqNo0CinQw2xamG0mfhC0Bw',
+    quarterly: 'price_1TqjaFCinQw2xamGWgkl2AOC',
+    annual: 'price_1TqjZGCinQw2xamGEk3zxAH1',
+  },
 }
 
 const DOMAIN = process.env.DOMAIN || 'http://localhost:3000'
@@ -21,10 +33,16 @@ const router = Router()
 // POST /api/stripe/create-checkout-session
 router.post('/create-checkout-session', async (req, res) => {
   try {
-    const { priceId, customerId, customerEmail, successUrl, cancelUrl } = req.body
+    const { tier, interval, customerId, customerEmail, successUrl, cancelUrl } = req.body
+
+    const tierKey = tier || 'premium'
+    const intervalKey = interval || 'monthly'
+
+    // Look up the correct price ID
+    const priceId = PRICE_MAP[tierKey]?.[intervalKey]
 
     if (!priceId) {
-      return res.status(400).json({ error: 'priceId is required' })
+      return res.status(400).json({ error: `Invalid tier/interval: ${tierKey}/${intervalKey}` })
     }
 
     // Create Checkout Session via Stripe API

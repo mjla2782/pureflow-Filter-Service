@@ -1,35 +1,31 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-
-const priceIds: Record<string, string> = {
-  basic: 'price_1TqNnzCinQw2xamG2jp8AqO5',
-  premium: 'price_1TqNnzCinQw2xamGMW3BCAj5',
-  allergy: 'price_1TqNo0CinQw2xamG0mfhC0Bw',
-}
+import { PRICES, INTERVALS, STRIPE_PRICE_IDS } from '../data/pricing'
 
 const planNames: Record<string, string> = {
-  basic: 'Basic (MERV 8) — $14.99/mo',
-  premium: 'Premium (MERV 11) — $18.99/mo',
-  allergy: 'Allergy (MERV 13) — $22.99/mo',
+  basic: 'Basic (MERV 8)',
+  premium: 'Premium (MERV 11)',
+  allergy: 'Allergy (MERV 13)',
 }
 
 export default function Signup() {
   const [searchParams] = useSearchParams()
   const selectedPlan = searchParams.get('plan') || 'premium'
+  const selectedInterval = searchParams.get('interval') || 'monthly'
 
   const [form, setForm] = useState({
     name: '', email: '', password: '', phone: '', address: '', city: '', zip: '',
-    filterSize: '', filterTier: selectedPlan, schedule: 'monthly',
+    filterSize: '', filterTier: selectedPlan, schedule: selectedInterval,
   })
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
-  const { signup, customer } = useAuth()
+  const { signup } = useAuth()
   const navigate = useNavigate()
 
   useEffect(() => {
-    setForm((prev) => ({ ...prev, filterTier: selectedPlan }))
-  }, [selectedPlan])
+    setForm((prev) => ({ ...prev, filterTier: selectedPlan, schedule: selectedInterval }))
+  }, [selectedPlan, selectedInterval])
 
   const update = (field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
     setForm({ ...form, [field]: e.target.value })
@@ -41,28 +37,28 @@ export default function Signup() {
     try {
       await signup(form)
 
-      // After signup successful, redirect to Stripe checkout
       const token = localStorage.getItem('pureflow_token')
+      const priceId = STRIPE_PRICE_IDS[form.filterTier]?.[form.schedule]
+      if (!priceId) {
+        navigate('/dashboard')
+        return
+      }
+
       const res = await fetch('/api/stripe/create-checkout-session', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({
-          priceId: priceIds[form.filterTier] || priceIds.premium,
+          priceId,
+          tier: form.filterTier,
+          interval: form.schedule,
           customerEmail: form.email,
           successUrl: `${window.location.origin}/dashboard?checkout=success`,
           cancelUrl: `${window.location.origin}/signup`,
         }),
       })
-
       const data = await res.json()
-      if (data.sessionUrl) {
-        window.location.href = data.sessionUrl
-      } else {
-        navigate('/dashboard')
-      }
+      if (data.sessionUrl) window.location.href = data.sessionUrl
+      else navigate('/dashboard')
     } catch (err: any) {
       setError(err.message)
     } finally {
@@ -70,15 +66,18 @@ export default function Signup() {
     }
   }
 
+  const price = form.filterTier && form.schedule ? PRICES[form.filterTier]?.[form.schedule] : null
+  const intervalLabel = INTERVALS.find((i) => i.id === form.schedule)
+
   return (
     <div className="min-h-[80vh] flex items-center justify-center bg-gray-50 py-12 px-4">
       <div className="max-w-lg w-full bg-white rounded-2xl shadow-sm p-8">
         <h1 className="text-2xl font-bold text-gray-900 text-center">Create Your Account</h1>
         <p className="text-gray-600 text-center mt-2">Never remember to change your filter again.</p>
 
-        {selectedPlan && planNames[selectedPlan] && (
+        {planNames[form.filterTier] && price && (
           <div className="mt-4 bg-brand-50 border border-brand-200 text-brand-800 text-sm rounded-lg p-3 text-center font-medium">
-            Selected plan: {planNames[selectedPlan]}
+            {planNames[form.filterTier]} — {price.display}/{intervalLabel?.label || 'mo'}
           </div>
         )}
 
@@ -115,16 +114,17 @@ export default function Signup() {
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Plan</label>
               <select value={form.filterTier} onChange={update('filterTier')} className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-500 outline-none transition">
-                <option value="basic">Basic (MERV 8) — $14.99/mo</option>
-                <option value="premium">Premium (MERV 11) — $18.99/mo</option>
-                <option value="allergy">Allergy (MERV 13) — $22.99/mo</option>
+                <option value="basic">Basic (MERV 8)</option>
+                <option value="premium">Premium (MERV 11)</option>
+                <option value="allergy">Allergy (MERV 13)</option>
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Schedule</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Billing</label>
               <select value={form.schedule} onChange={update('schedule')} className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-500 outline-none transition">
                 <option value="monthly">Monthly</option>
-                <option value="quarterly">Quarterly (Best Value)</option>
+                <option value="quarterly">Quarterly</option>
+                <option value="annual">Annual (Best Value)</option>
               </select>
             </div>
           </div>
@@ -143,9 +143,9 @@ export default function Signup() {
             </div>
           </div>
           <button type="submit" disabled={loading} className="btn-primary w-full py-3 disabled:opacity-50">
-            {loading ? 'Creating account...' : 'Create Account & Subscribe'}
+            {loading ? 'Creating account...' : `Create Account & Subscribe`}
           </button>
-          <p className="text-xs text-gray-400 text-center">By signing up, you agree to our Terms of Service and authorize recurring monthly payments.</p>
+          <p className="text-xs text-gray-400 text-center">By signing up, you authorize recurring payments. Cancel anytime.</p>
         </form>
 
         <p className="mt-6 text-center text-sm text-gray-600">
