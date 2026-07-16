@@ -28,7 +28,7 @@ export default function Header() {
             </svg>
             <div>
               <span className="text-lg font-bold text-gray-900">Red River</span>
-              <span className="text-xs block text-brand-600 font-medium leading-tight">Filters</span>
+              <span className="text-xs block text-brand-600 font-medium leading-tight">Filters &amp; Co</span>
             </div>
           </Link>
 

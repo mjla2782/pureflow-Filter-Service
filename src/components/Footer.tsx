@@ -13,7 +13,7 @@ export default function Footer() {
                 <path d="M26 18C26 22.4 22.4 26 18 26C13.6 26 10 22.4 10 18" stroke="white" strokeWidth="2.5" strokeLinecap="round"/>
                 <path d="M14 18L17 21L22 15" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
-              <span className="text-lg font-bold text-white">Red River</span>
+              <span className="text-lg font-bold text-white">Red River Filters &amp; Co</span>
             </div>
             <p className="text-sm text-gray-400 max-w-md">
               Never think about your HVAC filters again. We deliver premium filters and include a pro inspection with every visit — keeping your home comfortable and your system healthy.
@@ -42,7 +42,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-gray-800 mt-10 pt-8 text-sm text-center text-gray-500">
-          &copy; {new Date().getFullYear()} Red River Filters. All rights reserved. Licensed &amp; insured.
+          &copy; {new Date().getFullYear()} Red River Filters &amp; Co. All rights reserved. Licensed &amp; insured.
         </div>
       </div>
     </footer>
