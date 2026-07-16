@@ -2,14 +2,14 @@ import { useAuth } from '../context/AuthContext'
 import DashboardLayout from './DashboardLayout'
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
-import { PRICES, INTERVALS } from '../data/pricing'
+import { PRICES, PROGRAM_NAME } from '../data/pricing'
 
 export default function Dashboard() {
-  const { customer } = useAuth()
+  const { customer, updateProfile } = useAuth()
   const [billingLoading, setBillingLoading] = useState(false)
-  const [extraOrdering, setExtraOrdering] = useState(false)
-  const [extraQty, setExtraQty] = useState(1)
   const [orderMsg, setOrderMsg] = useState('')
+  const [notifyPhone, setNotifyPhone] = useState(customer?.phone || '')
+  const [phoneSaved, setPhoneSaved] = useState(false)
 
   const tierLabel: Record<string, string> = { basic: 'Basic (MERV 8)', premium: 'Premium (MERV 11)', allergy: 'Allergy (MERV 13)' }
   const intervalLabel: Record<string, string> = { monthly: 'Monthly', quarterly: 'Quarterly', annual: 'Annual' }
@@ -25,13 +25,12 @@ export default function Dashboard() {
       })
       const data = await res.json()
       if (data.url) window.location.href = data.url
-      else alert(data.error || 'No billing portal available. Subscribe first!')
+      else alert(data.error || 'No billing portal. Subscribe first!')
     } catch { alert('Failed to open billing portal') }
     finally { setBillingLoading(false) }
   }
 
-  const handleOrderExtraFilters = async () => {
-    setOrderMsg('')
+  const handleOrderExtraFilter = async () => {
     try {
       const token = localStorage.getItem('pureflow_token')
       const priceId = customer?.filterTier ? PRICES[customer.filterTier]?.monthly : 'price_1TqNnzCinQw2xamGMW3BCAj5'
@@ -50,11 +49,18 @@ export default function Dashboard() {
       })
       const data = await res.json()
       if (data.sessionUrl) window.location.href = data.sessionUrl
-      else setOrderMsg('Could not create order. Please try again.')
+      else setOrderMsg('Could not create order.')
     } catch { setOrderMsg('Something went wrong.') }
   }
 
-  // Determine price display
+  const handleSavePhone = async () => {
+    try {
+      await updateProfile({ phone: notifyPhone })
+      setPhoneSaved(true)
+      setTimeout(() => setPhoneSaved(false), 3000)
+    } catch { }
+  }
+
   const priceInfo = customer?.filterTier && customer?.schedule
     ? PRICES[customer.filterTier]?.[customer.schedule]
     : null
@@ -63,7 +69,7 @@ export default function Dashboard() {
     <DashboardLayout>
       <div className="grid md:grid-cols-3 gap-6 mb-8">
         <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
-          <div className="text-sm text-gray-500 font-medium">Filter Plan</div>
+          <div className="text-sm text-gray-500 font-medium">{PROGRAM_NAME}</div>
           <div className="text-xl font-bold text-gray-900 mt-1">{tierLabel[customer?.filterTier || ''] || 'Premium (MERV 11)'}</div>
           <div className="text-sm text-gray-500 mt-1">
             {intervalLabel[customer?.schedule || ''] || 'Monthly'}
@@ -105,23 +111,41 @@ export default function Dashboard() {
               <span className="text-xl">🎁</span>
               <div><div className="font-medium text-gray-900 text-sm">Refer a Friend</div><div className="text-xs text-gray-500">Both get a free filter</div></div>
             </Link>
-            <button onClick={handleOrderExtraFilters} className="w-full flex items-center gap-3 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors text-left">
+            <button onClick={handleOrderExtraFilter} className="w-full flex items-center gap-3 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors text-left">
               <span className="text-xl">🛒</span>
-              <div><div className="font-medium text-gray-900 text-sm">Order Extra Filters</div><div className="text-xs text-gray-500">One-time purchase of additional filters</div></div>
+              <div><div className="font-medium text-gray-900 text-sm">Order Extra Filter</div><div className="text-xs text-gray-500">One-time purchase for immediate delivery</div></div>
             </button>
-            {orderMsg && <p className="text-sm text-red-600">{orderMsg}</p>}
             <button onClick={handleManageBilling} disabled={billingLoading} className="w-full flex items-center gap-3 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors text-left disabled:opacity-50">
               <span className="text-xl">💳</span>
-              <div><div className="font-medium text-gray-900 text-sm">Manage Billing</div><div className="text-xs text-gray-500">{billingLoading ? 'Loading...' : 'Update payment or view invoices'}</div></div>
+              <div><div className="font-medium text-gray-900 text-sm">Manage Billing</div><div className="text-xs text-gray-500">{billingLoading ? 'Loading...' : 'Update payment or invoices'}</div></div>
             </button>
           </div>
         </div>
       </div>
 
-      {/* Review request reminder */}
-      <div className="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-4 text-sm text-blue-800">
-        <span className="font-medium">💬 Love PureFlow?</span> Leave us a Google review!{' '}
-        <a href="https://g.page/r/your-place-id/review" target="_blank" rel="noopener noreferrer" className="underline font-medium hover:text-blue-600">
+      {/* Text reminder */}
+      <div className="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-4">
+        <div className="flex items-center gap-2 text-sm text-blue-800 font-medium mb-2">
+          <span>📱</span> We'll text you 24 hours before your next delivery
+        </div>
+        <div className="flex gap-2 max-w-sm">
+          <input
+            type="tel"
+            value={notifyPhone}
+            onChange={(e) => setNotifyPhone(e.target.value)}
+            placeholder="Your phone number"
+            className="flex-1 px-3 py-2 rounded-lg border border-blue-300 text-sm focus:ring-2 focus:ring-blue-400 outline-none"
+          />
+          <button onClick={handleSavePhone} className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">
+            {phoneSaved ? 'Saved!' : 'Save'}
+          </button>
+        </div>
+      </div>
+
+      {/* Review request */}
+      <div className="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-800">
+        <span className="font-medium">💬 Love PureFlow?</span> Help others find us! Leave a Google review.{' '}
+        <a href="https://g.page/r/your-place-id/review" target="_blank" rel="noopener noreferrer" className="underline font-medium hover:text-amber-600">
           Write a Review &rarr;
         </a>
       </div>

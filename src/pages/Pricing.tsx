@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import { TIERS, INTERVALS, PRICES, FEATURES, STRIPE_PRICE_IDS, MULTI_UNIT_NOTE } from '../data/pricing'
+import { TIERS, INTERVALS, PRICES, FEATURES, STRIPE_PRICE_IDS, MULTI_UNIT_NOTE, PROGRAM_NAME } from '../data/pricing'
 
 export default function Pricing() {
   const [interval, setInterval] = useState('monthly')
@@ -16,7 +16,6 @@ export default function Pricing() {
         navigate(`/signup?plan=${tierId}&interval=${interval}`)
         return
       }
-
       const priceId = STRIPE_PRICE_IDS[tierId][interval]
       const token = localStorage.getItem('pureflow_token')
       const res = await fetch('/api/stripe/create-checkout-session', {
@@ -27,7 +26,7 @@ export default function Pricing() {
       const data = await res.json()
       if (data.sessionUrl) window.location.href = data.sessionUrl
       else alert(data.error || 'Failed to start checkout')
-    } catch { alert('Something went wrong. Please try again.') }
+    } catch { alert('Something went wrong.') }
     finally { setLoading(null) }
   }
 
@@ -35,7 +34,8 @@ export default function Pricing() {
     <>
       <section className="py-16 bg-gradient-to-br from-gray-50 to-brand-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="section-heading">Simple, Transparent Pricing</h1>
+          <span className="text-brand-600 font-semibold text-sm uppercase tracking-wider">{PROGRAM_NAME}</span>
+          <h1 className="section-heading mt-2">Simple, Transparent Pricing</h1>
           <p className="section-subheading">Never remember to change your filter again. We deliver, install, and dispose of old filter for one low price.</p>
         </div>
       </section>
@@ -49,14 +49,18 @@ export default function Pricing() {
                 <button
                   key={inv.id}
                   onClick={() => setInterval(inv.id)}
-                  className={`px-6 py-3 rounded-lg text-sm font-semibold transition-all ${
+                  className={`relative px-6 py-3 rounded-lg text-sm font-semibold transition-all ${
                     interval === inv.id
                       ? 'bg-white text-brand-700 shadow-sm'
                       : 'text-gray-500 hover:text-gray-700'
                   }`}
                 >
                   {inv.label}
-                  {inv.note && <span className="block text-xs font-normal mt-0.5">{inv.note}</span>}
+                  {inv.badge && interval === inv.id && (
+                    <span className="absolute -top-2 -right-2 bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">
+                      {inv.badge}
+                    </span>
+                  )}
                 </button>
               ))}
             </div>
@@ -66,6 +70,7 @@ export default function Pricing() {
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {TIERS.map((tier) => {
               const price = PRICES[tier.id][interval]
+              const badge = INTERVALS.find((i) => i.id === interval)?.badge
               return (
                 <div key={tier.id} className={`relative rounded-2xl p-8 flex flex-col ${tier.popular ? 'bg-white ring-2 ring-brand-500 shadow-xl scale-105' : 'bg-gray-50 shadow-sm'}`}>
                   {tier.popular && (
@@ -73,9 +78,10 @@ export default function Pricing() {
                   )}
                   <h3 className="text-xl font-bold text-gray-900">{tier.name}</h3>
                   <p className="text-sm text-brand-600 font-medium mt-1">{tier.filter}</p>
-                  <div className="mt-4 mb-2">
+                  <div className="mt-4 mb-2 flex items-baseline gap-2">
                     <span className="text-4xl font-extrabold text-gray-900">{price.display}</span>
                     <span className="text-gray-500 text-lg">/{interval === 'annual' ? 'yr' : interval === 'quarterly' ? 'quarter' : 'mo'}</span>
+                    {badge && <span className="text-xs font-semibold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">{badge}</span>}
                   </div>
                   <p className="text-sm text-gray-600 mb-6">{tier.desc}</p>
                   <ul className="space-y-3 mb-8 flex-1">

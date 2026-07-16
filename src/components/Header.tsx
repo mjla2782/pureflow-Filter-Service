@@ -27,8 +27,8 @@ export default function Header() {
               <path d="M14 18L17 21L22 15" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
             <div>
-              <span className="text-lg font-bold text-gray-900">PureFlow</span>
-              <span className="text-xs block text-brand-600 font-medium leading-tight">Filter Service</span>
+              <span className="text-lg font-bold text-gray-900">Red River</span>
+              <span className="text-xs block text-brand-600 font-medium leading-tight">Filters</span>
             </div>
           </Link>
 

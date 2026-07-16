@@ -1,5 +1,7 @@
-// Shared pricing configuration for PureFlow
-// Central source of truth for all plan tiers, intervals, and prices
+// Shared pricing configuration for PureFlow Filter Service
+// "The Home Air Care Membership" — program name
+
+export const PROGRAM_NAME = 'The Home Air Care Membership'
 
 export const TIERS = [
   {
@@ -26,26 +28,26 @@ export const TIERS = [
 ]
 
 export const INTERVALS = [
-  { id: 'monthly', label: 'Monthly', discount: 0 },
-  { id: 'quarterly', label: 'Quarterly', discount: 0, note: '3-month billing' },
-  { id: 'annual', label: 'Annual', discount: 0, note: 'Best value' },
+  { id: 'monthly', label: 'Monthly', badge: null },
+  { id: 'quarterly', label: 'Quarterly', badge: 'Save 10%', note: 'Every 3 months' },
+  { id: 'annual', label: 'Annual', badge: 'Save 15%', note: 'Best value' },
 ]
 
 export const PRICES: Record<string, Record<string, { amount: number; display: string }>> = {
   basic: {
     monthly: { amount: 14.99, display: '$14.99' },
-    quarterly: { amount: 44.97, display: '$44.97' },
-    annual: { amount: 179.88, display: '$179.88' },
+    quarterly: { amount: 40.00, display: '$40.00' },
+    annual: { amount: 150.00, display: '$150.00' },
   },
   premium: {
     monthly: { amount: 18.99, display: '$18.99' },
-    quarterly: { amount: 56.97, display: '$56.97' },
-    annual: { amount: 227.88, display: '$227.88' },
+    quarterly: { amount: 55.00, display: '$55.00' },
+    annual: { amount: 210.00, display: '$210.00' },
   },
   allergy: {
     monthly: { amount: 22.99, display: '$22.99' },
-    quarterly: { amount: 68.97, display: '$68.97' },
-    annual: { amount: 275.88, display: '$275.88' },
+    quarterly: { amount: 62.00, display: '$62.00' },
+    annual: { amount: 250.00, display: '$250.00' },
   },
 }
 
@@ -63,17 +65,17 @@ export const MULTI_UNIT_NOTE = 'Additional units in the same home: $8–$10/mo e
 export const STRIPE_PRICE_IDS: Record<string, Record<string, string>> = {
   basic: {
     monthly: 'price_1TqNnzCinQw2xamG2jp8AqO5',
-    quarterly: 'price_1TqjaFCinQw2xamGC6PzCrMY',
-    annual: 'price_1TqjZFCinQw2xamGETowVISk',
+    quarterly: 'price_1TtrqrCinQw2xamGg97TcfWo',
+    annual: 'price_1TtrqsCinQw2xamG6ZZ6Z7EN',
   },
   premium: {
     monthly: 'price_1TqNnzCinQw2xamGMW3BCAj5',
-    quarterly: 'price_1TqjaFCinQw2xamGl5QiFuks',
-    annual: 'price_1TqjZGCinQw2xamG6rv8c8FF',
+    quarterly: 'price_1TtrqsCinQw2xamGmLmQKgii',
+    annual: 'price_1TtrqsCinQw2xamGVDfTo83U',
   },
   allergy: {
     monthly: 'price_1TqNo0CinQw2xamG0mfhC0Bw',
-    quarterly: 'price_1TqjaFCinQw2xamGWgkl2AOC',
-    annual: 'price_1TqjZGCinQw2xamGEk3zxAH1',
+    quarterly: 'price_1TtrqsCinQw2xamG0dizxK3W',
+    annual: 'price_1TtrqsCinQw2xamGjiLmIGil',
   },
 }

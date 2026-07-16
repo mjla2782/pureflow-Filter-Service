@@ -11,18 +11,18 @@ const STRIPE_KEY = readFileSync(resolve(__dirname, '..', '..', '..', '..', 'shar
 const PRICE_MAP = {
   basic: {
     monthly: 'price_1TqNnzCinQw2xamG2jp8AqO5',
-    quarterly: 'price_1TqjaFCinQw2xamGC6PzCrMY',
-    annual: 'price_1TqjZFCinQw2xamGETowVISk',
+    quarterly: 'price_1TtrqrCinQw2xamGg97TcfWo',
+    annual: 'price_1TtrqsCinQw2xamG6ZZ6Z7EN',
   },
   premium: {
     monthly: 'price_1TqNnzCinQw2xamGMW3BCAj5',
-    quarterly: 'price_1TqjaFCinQw2xamGl5QiFuks',
-    annual: 'price_1TqjZGCinQw2xamG6rv8c8FF',
+    quarterly: 'price_1TtrqsCinQw2xamGmLmQKgii',
+    annual: 'price_1TtrqsCinQw2xamGVDfTo83U',
   },
   allergy: {
     monthly: 'price_1TqNo0CinQw2xamG0mfhC0Bw',
-    quarterly: 'price_1TqjaFCinQw2xamGWgkl2AOC',
-    annual: 'price_1TqjZGCinQw2xamGEk3zxAH1',
+    quarterly: 'price_1TtrqsCinQw2xamG0dizxK3W',
+    annual: 'price_1TtrqsCinQw2xamGjiLmIGil',
   },
 }
 
