@@ -61,6 +61,7 @@ export const FEATURES = [
 ]
 
 export const MULTI_UNIT_NOTE = 'Additional units in the same home: $8–$10/mo each'
+export const FILTER_THICKNESS_NOTE = 'Prices shown are for standard 1-inch filters. 2-inch filters are priced differently — contact us for a quote.'
 
 export const STRIPE_PRICE_IDS: Record<string, Record<string, string>> = {
   basic: {

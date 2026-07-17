@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import { TIERS, INTERVALS, PRICES, FEATURES, STRIPE_PRICE_IDS, MULTI_UNIT_NOTE, PROGRAM_NAME } from '../data/pricing'
+import { TIERS, INTERVALS, PRICES, FEATURES, STRIPE_PRICE_IDS, MULTI_UNIT_NOTE, PROGRAM_NAME, FILTER_THICKNESS_NOTE } from '../data/pricing'
 
 export default function Pricing() {
   const [interval, setInterval] = useState('monthly')
@@ -102,7 +102,10 @@ export default function Pricing() {
             })}
           </div>
 
-          <div className="max-w-3xl mx-auto mt-12 bg-gray-50 rounded-2xl p-6 text-center">
+          {/* Fine print */}
+          <p className="text-xs text-gray-400 text-center mt-8 max-w-xl mx-auto">{FILTER_THICKNESS_NOTE}</p>
+
+          <div className="max-w-3xl mx-auto mt-8 bg-gray-50 rounded-2xl p-6 text-center">
             <h3 className="font-bold text-gray-900 text-lg">Have more than one system?</h3>
             <p className="text-gray-600 mt-2">{MULTI_UNIT_NOTE}</p>
             <Link to="/contact" className="btn-secondary mt-4 inline-block">Contact Us for Multi-Unit Pricing</Link>
