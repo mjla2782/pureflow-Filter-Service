@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import { TIERS, INTERVALS, PRICES, FEATURES, STRIPE_PRICE_IDS, MULTI_UNIT_NOTE, PROGRAM_NAME, FILTER_THICKNESS_NOTE } from '../data/pricing'
+import { TIERS, INTERVALS, PRICES, FEATURES, STRIPE_PRICE_IDS, MULTI_UNIT_NOTE, PROGRAM_NAME, FILTER_THICKNESS_NOTE, ONE_TIME_NOTE } from '../data/pricing'
 
 export default function Pricing() {
   const [interval, setInterval] = useState('monthly')
@@ -109,6 +109,13 @@ export default function Pricing() {
             <h3 className="font-bold text-gray-900 text-lg">Have more than one system?</h3>
             <p className="text-gray-600 mt-2">{MULTI_UNIT_NOTE}</p>
             <Link to="/contact" className="btn-secondary mt-4 inline-block">Contact Us for Multi-Unit Pricing</Link>
+          </div>
+
+          {/* One-time service */}
+          <div className="max-w-3xl mx-auto mt-6 bg-white border border-gray-200 rounded-2xl p-6 text-center">
+            <h3 className="font-bold text-gray-900 text-lg">Not ready to subscribe?</h3>
+            <p className="text-gray-600 mt-2">{ONE_TIME_NOTE}</p>
+            <Link to="/contact" className="btn-outline mt-4 inline-block">Request One-Time Service</Link>
           </div>
         </div>
       </section>
